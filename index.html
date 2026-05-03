@@ -1,0 +1,1638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lumière Events — Bespoke Event Planning</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #fdf8f3;
+    --blush: #f5e6e0;
+    --rose: #e8c4b8;
+    --dusty-rose: #c98b7a;
+    --gold: #c9a96e;
+    --gold-light: #f0e0c0;
+    --sage: #b8c9b0;
+    --sage-light: #e8f0e4;
+    --charcoal: #2d2a27;
+    --warm-gray: #8a8078;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--charcoal);
+    overflow-x: hidden;
+  }
+
+  /* ---- NOISE OVERLAY ---- */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* ---- NAV ---- */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 20px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(253, 248, 243, 0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(201, 169, 110, 0.15);
+    transition: box-shadow 0.3s;
+  }
+
+  nav.scrolled { box-shadow: 0 4px 30px rgba(45, 42, 39, 0.06); }
+
+  .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--charcoal);
+  }
+
+  .logo span { color: var(--gold); font-style: italic; }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--warm-gray);
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--charcoal); }
+
+  .cart-btn {
+    position: relative;
+    background: var(--charcoal);
+    color: var(--cream);
+    border: none;
+    padding: 10px 22px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s;
+  }
+
+  .cart-btn:hover { background: var(--gold); color: var(--white); transform: translateY(-1px); }
+
+  .cart-count {
+    background: var(--dusty-rose);
+    color: white;
+    border-radius: 50%;
+    width: 20px; height: 20px;
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 500;
+    transition: transform 0.3s;
+  }
+
+  .cart-count.bump { animation: bump 0.3s ease; }
+  @keyframes bump { 0%,100%{transform:scale(1)} 50%{transform:scale(1.4)} }
+
+  /* ---- HERO ---- */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 100px 60px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg-shape {
+    position: absolute;
+    right: -100px; top: -100px;
+    width: 700px; height: 700px;
+    background: radial-gradient(ellipse, var(--blush) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: float 8s ease-in-out infinite;
+  }
+
+  .hero-bg-shape2 {
+    position: absolute;
+    left: -150px; bottom: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(ellipse, var(--sage-light) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: float 10s ease-in-out infinite reverse;
+  }
+
+  @keyframes float {
+    0%,100%{transform:translateY(0) scale(1)}
+    50%{transform:translateY(-30px) scale(1.03)}
+  }
+
+  .hero-content { position: relative; z-index: 2; animation: fadeInUp 1s ease both; }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--gold-light);
+    color: var(--gold);
+    padding: 6px 16px;
+    border-radius: 50px;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 24px;
+  }
+
+  .hero-tag::before { content: '✦'; font-size: 10px; }
+
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(52px, 6vw, 88px);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    margin-bottom: 24px;
+    color: var(--charcoal);
+  }
+
+  h1 em { font-style: italic; color: var(--dusty-rose); }
+
+  .hero-sub {
+    font-size: 15px;
+    color: var(--warm-gray);
+    line-height: 1.7;
+    max-width: 440px;
+    margin-bottom: 40px;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+  }
+
+  .btn-primary {
+    background: var(--charcoal);
+    color: var(--cream);
+    padding: 14px 32px;
+    border: none;
+    border-radius: 50px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s;
+    display: inline-block;
+  }
+
+  .btn-primary:hover { background: var(--gold); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201,169,110,0.35); }
+
+  .btn-outline {
+    color: var(--charcoal);
+    font-size: 14px;
+    font-weight: 400;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: gap 0.3s;
+  }
+
+  .btn-outline:hover { gap: 14px; }
+
+  .hero-visual {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    padding: 20px;
+    animation: fadeInUp 1.2s ease 0.2s both;
+  }
+
+  .hero-card {
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .hero-card:first-child { margin-top: 40px; }
+  .hero-card:last-child { margin-top: -40px; grid-column: 1 / -1; }
+
+  .hero-card-img {
+    width: 100%;
+    aspect-ratio: 3/4;
+    object-fit: cover;
+    display: block;
+  }
+
+  .hero-card:last-child .hero-card-img { aspect-ratio: 16/7; }
+
+  .hero-stat-pill {
+    position: absolute;
+    bottom: 16px; left: 50%; transform: translateX(-50%);
+    background: rgba(255,255,255,0.9);
+    backdrop-filter: blur(8px);
+    padding: 8px 20px;
+    border-radius: 50px;
+    font-size: 12px;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .hero-stat-pill strong { color: var(--gold); font-weight: 600; font-size: 18px; font-family: 'Cormorant Garamond', serif; }
+
+  /* ---- SECTIONS ---- */
+  section { padding: 100px 60px; }
+
+  .section-tag {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(38px, 4vw, 58px);
+    font-weight: 300;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+
+  .section-sub {
+    font-size: 15px;
+    color: var(--warm-gray);
+    line-height: 1.7;
+    max-width: 500px;
+    margin-bottom: 60px;
+  }
+
+  /* ---- SERVICES GRID ---- */
+  #services { background: var(--white); }
+
+  .services-header { text-align: center; }
+  .services-header .section-sub { margin: 0 auto 60px; }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 24px;
+  }
+
+  .service-card {
+    background: var(--cream);
+    border-radius: 24px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s;
+    position: relative;
+    border: 1px solid rgba(201,169,110,0.1);
+  }
+
+  .service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 24px 60px rgba(45,42,39,0.1);
+  }
+
+  .service-card-img-wrap {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4/3;
+  }
+
+  .service-card-img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+    display: block;
+  }
+
+  .service-card:hover .service-card-img { transform: scale(1.06); }
+
+  .service-badge {
+    position: absolute;
+    top: 14px; left: 14px;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(8px);
+    padding: 4px 12px;
+    border-radius: 50px;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--dusty-rose);
+    font-weight: 500;
+  }
+
+  .service-card-body { padding: 24px; }
+
+  .service-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-weight: 400;
+    margin-bottom: 8px;
+  }
+
+  .service-desc {
+    font-size: 13px;
+    color: var(--warm-gray);
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+
+  .service-includes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 20px;
+  }
+
+  .tag-chip {
+    background: var(--blush);
+    color: var(--dusty-rose);
+    padding: 3px 10px;
+    border-radius: 50px;
+    font-size: 11px;
+    font-weight: 500;
+  }
+
+  .service-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .service-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--charcoal);
+  }
+
+  .service-price span {
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--warm-gray);
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .add-cart-btn {
+    background: var(--charcoal);
+    color: var(--white);
+    border: none;
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    font-size: 22px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    flex-shrink: 0;
+  }
+
+  .add-cart-btn:hover { background: var(--gold); transform: scale(1.15) rotate(90deg); }
+  .add-cart-btn.added { background: var(--sage); animation: pop 0.4s ease; }
+  @keyframes pop { 0%,100%{transform:scale(1)} 50%{transform:scale(1.3)} }
+
+  /* ---- PROCESS ---- */
+  #process {
+    background: var(--charcoal);
+    color: var(--cream);
+  }
+
+  #process .section-tag { color: var(--gold); }
+  #process .section-title { color: var(--cream); }
+  #process .section-sub { color: rgba(253,248,243,0.6); }
+
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+    margin-top: 60px;
+  }
+
+  .step {
+    position: relative;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .step.visible { opacity: 1; transform: translateY(0); }
+
+  .step-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 72px;
+    font-weight: 300;
+    color: rgba(201,169,110,0.2);
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+
+  .step-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 400;
+    margin-bottom: 10px;
+    color: var(--cream);
+  }
+
+  .step-desc { font-size: 13px; color: rgba(253,248,243,0.55); line-height: 1.7; }
+
+  .step-line {
+    position: absolute;
+    top: 36px; right: -20px;
+    width: 40px; height: 1px;
+    background: linear-gradient(to right, var(--gold), transparent);
+  }
+
+  .step:last-child .step-line { display: none; }
+
+  /* ---- CART DRAWER ---- */
+  .cart-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(45,42,39,0.4);
+    z-index: 200;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s;
+    backdrop-filter: blur(4px);
+  }
+
+  .cart-overlay.open { opacity: 1; pointer-events: all; }
+
+  .cart-drawer {
+    position: fixed;
+    top: 0; right: 0; bottom: 0;
+    width: 440px;
+    background: var(--white);
+    z-index: 201;
+    transform: translateX(100%);
+    transition: transform 0.5s cubic-bezier(0.77,0,0.18,1);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .cart-drawer.open { transform: translateX(0); }
+
+  .cart-header {
+    padding: 32px 32px 24px;
+    border-bottom: 1px solid var(--blush);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .cart-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 400;
+  }
+
+  .cart-close {
+    background: var(--blush);
+    border: none;
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s, transform 0.3s;
+    color: var(--charcoal);
+  }
+
+  .cart-close:hover { background: var(--rose); transform: rotate(90deg); }
+
+  .cart-items { flex: 1; overflow-y: auto; padding: 24px 32px; }
+
+  .cart-empty {
+    text-align: center;
+    padding: 60px 20px;
+  }
+
+  .cart-empty-icon { font-size: 48px; margin-bottom: 16px; opacity: 0.3; }
+  .cart-empty p { color: var(--warm-gray); font-size: 14px; }
+
+  .cart-item {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--blush);
+    animation: slideInRight 0.3s ease;
+  }
+
+  @keyframes slideInRight { from { opacity:0; transform:translateX(20px); } to { opacity:1; transform:translateX(0); } }
+
+  .cart-item-img {
+    width: 72px; height: 72px;
+    border-radius: 12px;
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+
+  .cart-item-info { flex: 1; }
+
+  .cart-item-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 400;
+    margin-bottom: 4px;
+  }
+
+  .cart-item-price { font-size: 13px; color: var(--warm-gray); }
+
+  .cart-item-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .qty-btn {
+    background: var(--blush);
+    border: none;
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+    color: var(--charcoal);
+  }
+
+  .qty-btn:hover { background: var(--rose); }
+
+  .qty-num {
+    font-size: 14px;
+    font-weight: 500;
+    min-width: 20px;
+    text-align: center;
+  }
+
+  .remove-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--rose);
+    font-size: 18px;
+    padding: 4px;
+    margin-left: auto;
+    transition: color 0.2s, transform 0.2s;
+  }
+
+  .remove-btn:hover { color: var(--dusty-rose); transform: scale(1.2); }
+
+  .cart-footer {
+    padding: 24px 32px 32px;
+    border-top: 1px solid var(--blush);
+    background: var(--cream);
+  }
+
+  .cart-summary { margin-bottom: 20px; }
+
+  .summary-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--warm-gray);
+    margin-bottom: 8px;
+  }
+
+  .summary-row.total {
+    font-size: 18px;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    color: var(--charcoal);
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--rose);
+  }
+
+  .checkout-btn {
+    width: 100%;
+    background: var(--charcoal);
+    color: var(--cream);
+    border: none;
+    padding: 16px;
+    border-radius: 50px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .checkout-btn:hover { background: var(--gold); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201,169,110,0.35); }
+
+  /* ---- CHECKOUT MODAL ---- */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(45,42,39,0.5);
+    z-index: 300;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(6px);
+  }
+
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+
+  .modal {
+    background: var(--white);
+    border-radius: 28px;
+    padding: 48px;
+    width: 560px;
+    max-width: 90vw;
+    max-height: 90vh;
+    overflow-y: auto;
+    transform: scale(0.9) translateY(20px);
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .modal-overlay.open .modal { transform: scale(1) translateY(0); }
+
+  .modal h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    font-weight: 300;
+    margin-bottom: 8px;
+  }
+
+  .modal-sub { font-size: 13px; color: var(--warm-gray); margin-bottom: 32px; }
+
+  .form-group { margin-bottom: 20px; }
+
+  .form-group label {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--warm-gray);
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    border: 1.5px solid var(--blush);
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--charcoal);
+    background: var(--cream);
+    outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    resize: none;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(201,169,110,0.15);
+  }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  .order-summary-box {
+    background: var(--cream);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 24px;
+    border: 1px solid var(--blush);
+  }
+
+  .order-summary-box h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 400;
+    margin-bottom: 14px;
+    color: var(--charcoal);
+  }
+
+  .order-item-line {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--warm-gray);
+    padding: 4px 0;
+  }
+
+  .order-total-line {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--charcoal);
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--rose);
+  }
+
+  .submit-btn {
+    width: 100%;
+    background: var(--charcoal);
+    color: var(--cream);
+    border: none;
+    padding: 16px;
+    border-radius: 50px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-top: 8px;
+  }
+
+  .submit-btn:hover { background: var(--gold); box-shadow: 0 8px 24px rgba(201,169,110,0.35); }
+
+  .modal-close {
+    position: absolute;
+    top: 20px; right: 20px;
+    background: var(--blush);
+    border: none;
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s, transform 0.3s;
+    color: var(--charcoal);
+  }
+
+  .modal-close:hover { background: var(--rose); transform: rotate(90deg); }
+
+  .modal { position: relative; }
+
+  /* ---- SUCCESS ---- */
+  .success-modal {
+    text-align: center;
+    padding: 60px 48px;
+  }
+
+  .success-icon {
+    width: 80px; height: 80px;
+    background: var(--sage-light);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 24px;
+    font-size: 36px;
+    animation: scaleIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s both;
+  }
+
+  @keyframes scaleIn { from{transform:scale(0)} to{transform:scale(1)} }
+
+  .success-modal h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 40px;
+    font-weight: 300;
+    margin-bottom: 12px;
+  }
+
+  .success-modal p { color: var(--warm-gray); font-size: 14px; line-height: 1.7; margin-bottom: 32px; }
+
+  /* ---- TESTIMONIALS ---- */
+  #testimonials { background: var(--blush); }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .testimonial-card {
+    background: var(--white);
+    border-radius: 24px;
+    padding: 32px;
+    transition: transform 0.3s;
+  }
+
+  .testimonial-card:hover { transform: translateY(-4px); }
+
+  .stars { color: var(--gold); font-size: 14px; margin-bottom: 16px; letter-spacing: 2px; }
+
+  .testimonial-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    color: var(--charcoal);
+  }
+
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .author-avatar {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  .author-name { font-size: 14px; font-weight: 500; }
+  .author-event { font-size: 12px; color: var(--warm-gray); }
+
+  /* ---- FOOTER ---- */
+  footer {
+    background: var(--charcoal);
+    color: var(--cream);
+    padding: 60px;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+
+  footer .logo { color: var(--cream); }
+
+  .footer-desc { font-size: 13px; color: rgba(253,248,243,0.5); line-height: 1.7; margin-top: 16px; max-width: 280px; }
+
+  .footer-col h4 {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+
+  .footer-col a {
+    display: block;
+    font-size: 13px;
+    color: rgba(253,248,243,0.6);
+    text-decoration: none;
+    margin-bottom: 10px;
+    transition: color 0.3s;
+  }
+
+  .footer-col a:hover { color: var(--cream); }
+
+  .footer-bottom {
+    background: rgba(0,0,0,0.2);
+    padding: 20px 60px;
+    text-align: center;
+    font-size: 12px;
+    color: rgba(253,248,243,0.3);
+  }
+
+  /* ---- ANIMATIONS ---- */
+  @keyframes fadeInUp { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
+
+  .fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* ---- TOAST ---- */
+  .toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: var(--charcoal);
+    color: var(--cream);
+    padding: 12px 28px;
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: 400;
+    z-index: 500;
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+    box-shadow: 0 8px 32px rgba(45,42,39,0.2);
+  }
+
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* ---- PLACEHOLDER IMAGES (CSS gradients) ---- */
+  .img-wedding { background: linear-gradient(135deg, #f5e6e0 0%, #e8c4b8 50%, #d4a090 100%); }
+  .img-corporate { background: linear-gradient(135deg, #e8f0e4 0%, #c8d8c0 50%, #a8c098 100%); }
+  .img-birthday { background: linear-gradient(135deg, #f0e8f5 0%, #d8c0e8 50%, #c0a0d8 100%); }
+  .img-floral { background: linear-gradient(135deg, #fdf0e0 0%, #f0d8b0 50%, #e0c090 100%); }
+  .img-photo { background: linear-gradient(135deg, #e0eef5 0%, #b0d0e8 50%, #90b8d8 100%); }
+  .img-catering { background: linear-gradient(135deg, #f5f0e0 0%, #e8d8a0 50%, #d8c070 100%); }
+  .img-music { background: linear-gradient(135deg, #ffe8e8 0%, #f8c0c0 50%, #f0a0a0 100%); }
+  .img-decor { background: linear-gradient(135deg, #e8f5f0 0%, #b0e0d0 50%, #80c8b8 100%); }
+
+  .service-card-img { display: flex; align-items: center; justify-content: center; font-size: 48px; }
+
+  /* ---- SCROLLBAR ---- */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--cream); }
+  ::-webkit-scrollbar-thumb { background: var(--rose); border-radius: 3px; }
+
+  /* ---- HERO VISUAL with CSS art ---- */
+  .hero-art {
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    height: 500px;
+    animation: fadeInUp 1.2s ease 0.2s both;
+    position: relative;
+    z-index: 2;
+  }
+
+  .art-cell {
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .art-cell .icon { font-size: 36px; }
+
+  .art-cell-1 { background: linear-gradient(135deg, #f5e6e0, #e8c4b8); grid-row: 1; grid-column: 1; }
+  .art-cell-2 { background: linear-gradient(135deg, #e8f0e4, #c8d8c0); grid-row: 1; grid-column: 2; margin-top: 40px; }
+  .art-cell-3 { background: linear-gradient(135deg, #fdf0e0, #f0d8b0); grid-row: 2; grid-column: 1 / 3; }
+
+  .art-label {
+    position: absolute;
+    bottom: 16px; left: 16px;
+    background: rgba(255,255,255,0.88);
+    backdrop-filter: blur(8px);
+    padding: 6px 14px;
+    border-radius: 50px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--charcoal);
+  }
+
+  .stat-float {
+    position: absolute;
+    bottom: 16px; right: 16px;
+    background: var(--charcoal);
+    color: var(--cream);
+    padding: 10px 18px;
+    border-radius: 16px;
+    text-align: center;
+  }
+
+  .stat-float .num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 600;
+    display: block;
+    line-height: 1;
+  }
+
+  .stat-float .label { font-size: 10px; opacity: 0.6; letter-spacing: 0.06em; text-transform: uppercase; }
+
+  /* ---- RESPONSIVE ---- */
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 100px 24px 60px; gap: 40px; }
+    .hero-art { height: 300px; }
+    section { padding: 60px 24px; }
+    .services-grid { grid-template-columns: 1fr; }
+    .process-steps { grid-template-columns: 1fr 1fr; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    footer { grid-template-columns: 1fr; gap: 32px; padding: 40px 24px; }
+    .footer-bottom { padding: 16px 24px; }
+    .cart-drawer { width: 100%; }
+    .form-row { grid-template-columns: 1fr; }
+    .modal { padding: 32px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="logo">Lumière <span>Events</span></div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#testimonials">Stories</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="cart-btn" onclick="openCart()">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+    Cart
+    <span class="cart-count" id="cartCount">0</span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-shape"></div>
+  <div class="hero-bg-shape2"></div>
+
+  <div class="hero-content">
+    <div class="hero-tag">Premium Event Planning</div>
+    <h1>We craft <em>unforgettable</em> moments</h1>
+    <p class="hero-sub">From intimate gatherings to grand celebrations — Lumière Events brings your vision to life with bespoke planning, exquisite styling, and flawless execution.</p>
+    <div class="hero-cta">
+      <a href="#services" class="btn-primary">Explore Services</a>
+      <a href="#process" class="btn-outline">How it works →</a>
+    </div>
+  </div>
+
+  <div class="hero-art">
+    <div class="art-cell art-cell-1">
+      <div class="icon">💍</div>
+      <div class="art-label">Weddings & Ceremonies</div>
+    </div>
+    <div class="art-cell art-cell-2">
+      <div class="icon">🎉</div>
+      <div class="art-label">Celebrations</div>
+      <div class="stat-float">
+        <span class="num">500+</span>
+        <span class="label">Events</span>
+      </div>
+    </div>
+    <div class="art-cell art-cell-3">
+      <div class="icon" style="font-size:52px">🌿</div>
+      <div class="art-label">Floral & Décor Design</div>
+      <div style="position:absolute;bottom:16px;right:16px;background:rgba(255,255,255,0.88);backdrop-filter:blur(8px);padding:6px 16px;border-radius:50px;font-size:12px;font-weight:500;display:flex;align-items:center;gap:6px;">
+        ⭐ <strong>4.9</strong> Rating
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-header fade-up">
+    <div class="section-tag">Our Services</div>
+    <h2 class="section-title">Choose Your <em style="font-family:'Cormorant Garamond';font-style:italic;color:var(--dusty-rose)">Perfect</em> Package</h2>
+    <p class="section-sub">Handcrafted services for every occasion. Add to cart and customise at checkout.</p>
+  </div>
+
+  <div class="services-grid" id="servicesGrid"></div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="section-tag">How It Works</div>
+  <h2 class="section-title" style="color:var(--cream)">From <em style="font-family:'Cormorant Garamond';font-style:italic;color:var(--gold)">dream</em> to reality</h2>
+  <p class="section-sub">Our streamlined process ensures your event is flawlessly planned from the first consultation to the final bow.</p>
+
+  <div class="process-steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-title">Select & Book</div>
+      <p class="step-desc">Browse our curated services, add your choices to the cart, and submit your booking form with event details.</p>
+      <div class="step-line"></div>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-title">Consultation</div>
+      <p class="step-desc">Our lead planner meets with you to understand your vision, preferences, and bring your ideas to life.</p>
+      <div class="step-line"></div>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-title">Design & Plan</div>
+      <p class="step-desc">We create a detailed event blueprint — moodboards, timelines, vendor coordination — all handled for you.</p>
+      <div class="step-line"></div>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <div class="step-title">Your Day</div>
+      <p class="step-desc">Relax and enjoy. Our team manages every detail on the day so you can be fully present in the moment.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="fade-up" style="text-align:center">
+    <div class="section-tag">Client Stories</div>
+    <h2 class="section-title">Words from our <em style="font-family:'Cormorant Garamond';font-style:italic;color:var(--dusty-rose)">couples</em></h2>
+    <p class="section-sub" style="margin:0 auto 60px">Real stories from real celebrations</p>
+  </div>
+
+  <div class="testimonials-grid fade-up">
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"Every detail was more beautiful than we could have imagined. Lumière turned our vision into pure magic."</p>
+      <div class="testimonial-author">
+        <div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#f5e6e0,#e8c4b8);display:flex;align-items:center;justify-content:center;font-size:20px;">👰</div>
+        <div>
+          <div class="author-name">Sophia & James</div>
+          <div class="author-event">Garden Wedding, June 2024</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"Our corporate gala was absolutely stunning. Every vendor was perfectly coordinated. Truly five-star service."</p>
+      <div class="testimonial-author">
+        <div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#e8f0e4,#c8d8c0);display:flex;align-items:center;justify-content:center;font-size:20px;">👔</div>
+        <div>
+          <div class="author-name">Marcus Chen</div>
+          <div class="author-event">Corporate Gala, March 2025</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"My 40th birthday was simply unforgettable. The floral arrangements alone were worth every penny."</p>
+      <div class="testimonial-author">
+        <div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#f0e8f5,#d8c0e8);display:flex;align-items:center;justify-content:center;font-size:20px;">🎂</div>
+        <div>
+          <div class="author-name">Isabelle Laurent</div>
+          <div class="author-event">Birthday Celebration, Jan 2025</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="background:var(--cream);text-align:center;">
+  <div class="fade-up">
+    <div class="section-tag">Get In Touch</div>
+    <h2 class="section-title">Ready to start <em style="font-family:'Cormorant Garamond';font-style:italic;color:var(--dusty-rose)">planning</em>?</h2>
+    <p class="section-sub" style="margin:0 auto 40px">Book a free 30-minute consultation with our lead event planner.</p>
+    <a href="#services" class="btn-primary" style="font-size:16px;padding:16px 40px;">Browse Our Services</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="logo">Lumière <span>Events</span></div>
+    <p class="footer-desc">Creating bespoke, unforgettable events with an obsessive attention to beauty, detail, and seamless execution.</p>
+  </div>
+  <div class="footer-col">
+    <h4>Services</h4>
+    <a href="#services">Wedding Planning</a>
+    <a href="#services">Corporate Events</a>
+    <a href="#services">Birthday Parties</a>
+    <a href="#services">Floral Design</a>
+    <a href="#services">Photography</a>
+  </div>
+  <div class="footer-col">
+    <h4>Company</h4>
+    <a href="#">About Us</a>
+    <a href="#">Portfolio</a>
+    <a href="#">Blog</a>
+    <a href="#">Contact</a>
+  </div>
+</footer>
+<div class="footer-bottom">© 2025 Lumière Events. All rights reserved. Crafted with ♥</div>
+
+<!-- CART DRAWER -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-header">
+    <h2>Your Cart</h2>
+    <button class="cart-close" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty" id="cartEmpty">
+      <div class="cart-empty-icon">🛍️</div>
+      <p>Your cart is empty.<br>Add a service to get started.</p>
+    </div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-summary">
+      <div class="summary-row"><span>Subtotal</span><span id="subtotalVal">$0</span></div>
+      <div class="summary-row"><span>Consultation Fee</span><span>Free</span></div>
+      <div class="summary-row total"><span>Total</span><span id="totalVal">$0</span></div>
+    </div>
+    <button class="checkout-btn" onclick="openCheckout()">
+      Proceed to Book
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+  </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal-overlay" id="checkoutModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeCheckout()">✕</button>
+    <h2>Book Your Event</h2>
+    <p class="modal-sub">Complete the form below and our team will reach out within 24 hours.</p>
+
+    <div class="order-summary-box">
+      <h4>Order Summary</h4>
+      <div id="modalOrderItems"></div>
+      <div class="order-total-line">
+        <span>Total</span>
+        <span id="modalTotal">$0</span>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>First Name</label>
+        <input type="text" placeholder="Charlotte">
+      </div>
+      <div class="form-group">
+        <label>Last Name</label>
+        <input type="text" placeholder="Beaumont">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Email Address</label>
+      <input type="email" placeholder="hello@youremail.com">
+    </div>
+    <div class="form-group">
+      <label>Phone Number</label>
+      <input type="tel" placeholder="+1 (555) 000-0000">
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Event Date</label>
+        <input type="date">
+      </div>
+      <div class="form-group">
+        <label>Event Type</label>
+        <select>
+          <option>Select type…</option>
+          <option>Wedding</option>
+          <option>Corporate Event</option>
+          <option>Birthday Party</option>
+          <option>Baby Shower</option>
+          <option>Anniversary</option>
+          <option>Other</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Expected Guest Count</label>
+      <input type="number" placeholder="e.g. 80">
+    </div>
+    <div class="form-group">
+      <label>Special Requests</label>
+      <textarea rows="3" placeholder="Any specific ideas, themes, or requirements..."></textarea>
+    </div>
+
+    <button class="submit-btn" onclick="submitBooking()">Confirm Booking Request ✦</button>
+  </div>
+</div>
+
+<!-- SUCCESS MODAL -->
+<div class="modal-overlay" id="successModal">
+  <div class="modal success-modal">
+    <div class="success-icon">✓</div>
+    <h2>Booking Received!</h2>
+    <p>Thank you for choosing Lumière Events. Our lead planner will reach out within 24 hours to confirm your booking and schedule your complimentary consultation.</p>
+    <button class="submit-btn" onclick="closeSuccess()">Back to Homepage</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+const services = [
+  {
+    id: 1,
+    name: "Wedding Planning",
+    category: "Full Service",
+    desc: "Complete end-to-end wedding planning from venue scouting to day-of coordination.",
+    includes: ["Venue Scouting", "Vendor Management", "Day Coordination", "Timeline"],
+    price: 3500,
+    emoji: "💍",
+    imgClass: "img-wedding",
+    popular: true
+  },
+  {
+    id: 2,
+    name: "Corporate Event",
+    category: "Business",
+    desc: "Professional galas, conferences, and team events that leave lasting impressions.",
+    includes: ["AV Setup", "Catering Coord.", "Signage", "Registration"],
+    price: 2800,
+    emoji: "🏛️",
+    imgClass: "img-corporate",
+    popular: false
+  },
+  {
+    id: 3,
+    name: "Birthday Celebration",
+    category: "Social",
+    desc: "Bespoke birthday parties for all ages — from intimate dinners to grand soirées.",
+    includes: ["Theme Design", "Décor", "Entertainment", "Cake Coord."],
+    price: 1200,
+    emoji: "🎂",
+    imgClass: "img-birthday",
+    popular: false
+  },
+  {
+    id: 4,
+    name: "Floral Design",
+    category: "Styling",
+    desc: "Seasonal, bespoke floral arrangements — from ceremony arches to table centrepieces.",
+    includes: ["Ceremony Arch", "Centrepieces", "Bouquets", "Loose Florals"],
+    price: 950,
+    emoji: "🌸",
+    imgClass: "img-floral",
+    popular: false
+  },
+  {
+    id: 5,
+    name: "Photography Package",
+    category: "Media",
+    desc: "8-hour professional photography coverage with same-day preview gallery.",
+    includes: ["8hr Coverage", "2 Photographers", "Online Gallery", "Prints"],
+    price: 2200,
+    emoji: "📷",
+    imgClass: "img-photo",
+    popular: false
+  },
+  {
+    id: 6,
+    name: "Gourmet Catering",
+    category: "Catering",
+    desc: "Curated menus by our partner chefs — cocktail hours to plated dinners.",
+    includes: ["Menu Planning", "Waitstaff", "Bar Setup", "Dessert Table"],
+    price: 4500,
+    emoji: "🍽️",
+    imgClass: "img-catering",
+    popular: true
+  },
+  {
+    id: 7,
+    name: "Live Entertainment",
+    category: "Entertainment",
+    desc: "Jazz bands, DJs, string quartets, and specialty acts to elevate your event.",
+    includes: ["Artist Booking", "Sound System", "MC Services", "Setlist Curation"],
+    price: 1800,
+    emoji: "🎵",
+    imgClass: "img-music",
+    popular: false
+  },
+  {
+    id: 8,
+    name: "Venue Styling",
+    category: "Décor",
+    desc: "Full venue transformation — lighting, draping, furniture, and every detail in between.",
+    includes: ["Lighting Design", "Furniture Hire", "Table Styling", "Entrance Décor"],
+    price: 2100,
+    emoji: "✨",
+    imgClass: "img-decor",
+    popular: false
+  }
+];
+
+let cart = [];
+
+function renderServices() {
+  const grid = document.getElementById('servicesGrid');
+  grid.innerHTML = services.map(s => `
+    <div class="service-card fade-up">
+      <div class="service-card-img-wrap">
+        <div class="service-card-img ${s.imgClass}" style="height:220px;width:100%">
+          <span style="font-size:52px">${s.emoji}</span>
+        </div>
+        ${s.popular ? '<div class="service-badge">⭐ Popular</div>' : ''}
+      </div>
+      <div class="service-card-body">
+        <div class="service-name">${s.name}</div>
+        <p class="service-desc">${s.desc}</p>
+        <div class="service-includes">
+          ${s.includes.map(i => `<span class="tag-chip">${i}</span>`).join('')}
+        </div>
+        <div class="service-footer">
+          <div class="service-price">$${s.price.toLocaleString()} <span>/ event</span></div>
+          <button class="add-cart-btn" id="btn-${s.id}" onclick="addToCart(${s.id})" title="Add to cart">+</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+  observeFadeUps();
+}
+
+function addToCart(id) {
+  const item = services.find(s => s.id === id);
+  const existing = cart.find(c => c.id === id);
+  if (existing) {
+    existing.qty++;
+  } else {
+    cart.push({ ...item, qty: 1 });
+  }
+  updateCartUI();
+  animateCartBtn(id);
+  showToast(`${item.emoji} ${item.name} added to cart`);
+  updateCartCount();
+}
+
+function animateCartBtn(id) {
+  const btn = document.getElementById(`btn-${id}`);
+  if (!btn) return;
+  btn.classList.add('added');
+  btn.textContent = '✓';
+  setTimeout(() => {
+    btn.classList.remove('added');
+    btn.textContent = '+';
+  }, 1000);
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(c => c.id !== id);
+  updateCartUI();
+  updateCartCount();
+}
+
+function changeQty(id, delta) {
+  const item = cart.find(c => c.id === id);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) removeFromCart(id);
+  else { updateCartUI(); }
+}
+
+function updateCartCount() {
+  const total = cart.reduce((s, c) => s + c.qty, 0);
+  const badge = document.getElementById('cartCount');
+  badge.textContent = total;
+  badge.classList.add('bump');
+  setTimeout(() => badge.classList.remove('bump'), 400);
+}
+
+function updateCartUI() {
+  const container = document.getElementById('cartItems');
+  const footer = document.getElementById('cartFooter');
+  const empty = document.getElementById('cartEmpty');
+
+  if (cart.length === 0) {
+    empty.style.display = '';
+    footer.style.display = 'none';
+    container.innerHTML = '';
+    container.appendChild(empty);
+    return;
+  }
+
+  empty.style.display = 'none';
+  footer.style.display = '';
+
+  const subtotal = cart.reduce((s, c) => s + c.price * c.qty, 0);
+
+  container.innerHTML = cart.map(c => `
+    <div class="cart-item">
+      <div style="width:72px;height:72px;border-radius:12px;${c.imgClass.replace('img-','')} display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0;" class="${c.imgClass}">
+        ${c.emoji}
+      </div>
+      <div class="cart-item-info">
+        <div class="cart-item-name">${c.name}</div>
+        <div class="cart-item-price">$${c.price.toLocaleString()} each</div>
+        <div class="cart-item-controls">
+          <button class="qty-btn" onclick="changeQty(${c.id},-1)">−</button>
+          <span class="qty-num">${c.qty}</span>
+          <button class="qty-btn" onclick="changeQty(${c.id},1)">+</button>
+        </div>
+      </div>
+      <button class="remove-btn" onclick="removeFromCart(${c.id})">✕</button>
+    </div>
+  `).join('');
+
+  document.getElementById('subtotalVal').textContent = `$${subtotal.toLocaleString()}`;
+  document.getElementById('totalVal').textContent = `$${subtotal.toLocaleString()}`;
+}
+
+function openCart() {
+  document.getElementById('cartOverlay').classList.add('open');
+  document.getElementById('cartDrawer').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeCart() {
+  document.getElementById('cartOverlay').classList.remove('open');
+  document.getElementById('cartDrawer').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function openCheckout() {
+  closeCart();
+  const subtotal = cart.reduce((s, c) => s + c.price * c.qty, 0);
+  document.getElementById('modalTotal').textContent = `$${subtotal.toLocaleString()}`;
+  document.getElementById('modalOrderItems').innerHTML = cart.map(c => `
+    <div class="order-item-line">
+      <span>${c.emoji} ${c.name} × ${c.qty}</span>
+      <span>$${(c.price * c.qty).toLocaleString()}</span>
+    </div>
+  `).join('');
+  document.getElementById('checkoutModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeCheckout() {
+  document.getElementById('checkoutModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function submitBooking() {
+  closeCheckout();
+  document.getElementById('successModal').classList.add('open');
+  cart = [];
+  updateCartUI();
+  updateCartCount();
+}
+
+function closeSuccess() {
+  document.getElementById('successModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.innerHTML = `<span>🛍️</span> ${msg}`;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// Intersection Observer
+function observeFadeUps() {
+  const els = document.querySelectorAll('.fade-up, .step');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), e.target.classList.contains('step') ? e.target.closest('.process-steps').querySelectorAll('.step')[0] === e.target ? 0 : 150 * Array.from(e.target.parentElement.children).indexOf(e.target) : 0);
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  els.forEach(el => io.observe(el));
+}
+
+// Navbar scroll
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 20);
+});
+
+renderServices();
+observeFadeUps();
+updateCartUI();
+</script>
+</body>
+</html>
